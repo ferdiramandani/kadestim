@@ -1,23 +1,27 @@
 # KADESTIM — PHP Native + MySQL
 
-Versi migrasi dari Laravel ke PHP Native. Modul publik: Beranda, Edukasi (teks/video melalui isi/tautan), Event, Galeri, Media Pembelajaran skenario, Tentang. Panel admin: autentikasi, dashboard, CRUD konten, status Draft/Review/Published/Archived, upload gambar, dan multi-role admin. Super Admin dapat membuat admin kategori.
+Platform digital edukasi dan informasi kesehatan berbasis web dengan integrasi komik digital pembelajaran berbasis skenario bagi anggota Saka Bakti Husada.
 
-## Menjalankan lokal (XAMPP)
-1. Ekstrak folder ini ke `C:\xampp\htdocs\kadestim`.
+## Teknologi
+- PHP Native 8.1+
+- MySQL/MariaDB
+- PDO, prepared statements, password_hash, session, CSRF token
+- HTML dan CSS responsif
+
+## Modul
+Beranda, Edukasi, Event, Galeri, Komik Digital, Tentang, login admin, dashboard, pengelolaan konten, status Draft/Review/Published/Archived, dan hak akses bertingkat.
+
+## Instalasi lokal (XAMPP)
+1. Letakkan folder di `C:\xampp\htdocs\kadestim`.
 2. Jalankan Apache dan MySQL.
-3. Buka phpMyAdmin, buat database `kadestim`, lalu impor `database/schema.sql`.
-4. Buka `http://localhost/kadestim/setup.php`, isi koneksi database. Setup akan membuat `config.local.php` yang tidak boleh diunggah ke GitHub.
-5. Buka `http://localhost/kadestim/create-admin.php`, buat Super Admin pertama (password minimal 12 karakter).
-6. Hapus `setup.php` dan `create-admin.php` setelah instalasi.
-7. Masuk melalui `http://localhost/kadestim/index.php?page=login`.
+3. Impor `database/schema.sql` melalui DBeaver atau klien MySQL.
+4. Salin `config.example.php` menjadi `config.php`, lalu sesuaikan koneksi database.
+5. Jalankan di terminal: `php bin/create-admin.php`.
+6. Masukkan nama, email, dan kata sandi super admin (minimal 12 karakter).
+7. Buka `http://localhost/kadestim`.
 
-## Hosting dan GitHub
-GitHub digunakan sebagai repository kode, bukan server PHP/MySQL. GitHub Pages hanya untuk situs statis. Untuk website dinamis, deploy folder ini ke hosting yang mendukung PHP 8.0+ dan MySQL/MariaDB. Atur `config.local.php` langsung di server; jangan commit file tersebut. Uji upload, login, session, database, dan HTTPS di hosting sebelum dibagikan.
+## Hosting
+GitHub hanya menyimpan kode, bukan menjalankan PHP/MySQL. Gunakan hosting yang mendukung PHP dan MySQL/MariaDB. Upload project, buat database, impor schema, dan buat `config.php` langsung di server. Jangan commit `config.php`.
 
-## Peran admin
-- `super_admin`: semua kategori dan pembuatan admin.
-- `admin`: semua kategori.
-- `admin_event`, `admin_edukasi`, `admin_galeri`, `admin_pembelajaran`: kategori sesuai peran.
-
-## Catatan keamanan
-Gunakan HTTPS, password kuat, backup database, batasi ukuran file gambar, dan jangan unggah kredensial/data pribadi. Materi kesehatan harus ditinjau pihak kompeten sebelum diterbitkan.
+## Keamanan dan catatan
+Gunakan HTTPS, aktifkan `session_secure` saat HTTPS sudah tersedia, gunakan kata sandi kuat, backup database, dan tinjau materi kesehatan sebelum diterbitkan. Versi fondasi ini belum mencakup unggah media, editor komik, maupun pengujian usability; fitur tersebut dikembangkan dan diuji pada tahap berikutnya.
